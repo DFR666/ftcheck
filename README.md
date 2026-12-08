@@ -1,11 +1,18 @@
+[![DOI](https://img.shields.io/badge/DOI-10.21203%2Frs.3.rs--12024668%2Fv1-blue)](https://doi.org/10.21203/rs.3.rs-12024668/v1)
+
 # ftcheck
 
 Check whether importing an installed Python distribution re-enables the Global Interpreter Lock (GIL) on a free-threaded CPython build.
 
 A wheel built for the free-threaded ABI (`cp313t`, `cp314t`) does not guarantee that a package runs without the GIL. Every extension module must also declare that it is safe without the GIL; otherwise CPython turns the GIL back on for the whole process when the module is imported. `ftcheck` imports a distribution in a fresh interpreter and reports any module that re-enables the GIL.
 
-## Usage
+## Preprint
 
+The study behind this tool is available as a preprint:
+
+Fengrui Dong. *Silent GIL Re-enablement in Free-Threaded Python: An Empirical Study of PyPI Wheels and Binding Generators.* Research Square, 2026. https://doi.org/10.21203/rs.3.rs-12024668/v1
+
+## Usage
 Run it with a free-threaded interpreter, in an environment where the distributions are installed:
 
 ```
